@@ -1,43 +1,73 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BON TAXI - تمبدغة</title>
-<style>
-body{font-family:Arial,sans-serif;background:#f2f4f7;margin:0;text-align:center;color:#222}
-header{background:#ffc400;padding:25px 10px}
-h1{margin:0;font-size:32px}
-.container{background:white;margin:25px auto;padding:22px;border-radius:15px;width:85%;max-width:420px;box-shadow:0 3px 12px #ccc}
-input{width:90%;padding:13px;margin:9px 0;border:1px solid #ccc;border-radius:8px;font-size:16px;box-sizing:border-box}
-button{background:#ffc400;border:0;padding:15px;width:95%;border-radius:9px;font-size:18px;font-weight:bold;margin-top:12px}
-button:active{background:#e0aa00}
-footer{margin-top:25px;color:#666;font-size:13px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffc400">
+  <title>BON TAXI - تمبدغة</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E🚕%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-<h1>🚕 BON TAXI</h1>
-<p>خدمة النقل داخل مدينة تمبدغة</p>
-<p>Transport à Timbédra</p>
-</header>
-<div class="container">
-<h2>اطلب سيارة أجرة</h2>
-<form id="taxiForm">
-<input id="name" placeholder="الاسم / Nom" required>
-<input id="phone" type="tel" placeholder="رقم الهاتف / Téléphone" required>
-<input id="departure" placeholder="مكان الانطلاق / Départ" required>
-<input id="destination" placeholder="الوجهة / Destination" required>
-<button type="submit">اطلب سيارة الآن 🚕</button>
-</form>
-<p id="message"></p>
-</div>
-<footer>BON TAXI © 2026 - Timbédra</footer>
-<script>
-document.getElementById("taxiForm").addEventListener("submit",function(e){
-e.preventDefault();
-document.getElementById("message").textContent="تم تسجيل طلبك بنجاح. سنتواصل معك قريباً.";
-});
-</script>
+  <header class="hero">
+    <button class="language-button" id="languageButton" type="button" aria-label="Changer de langue">
+      Français / العربية
+    </button>
+
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">🚕</span>
+      <h1>BON TAXI</h1>
+    </div>
+    <p class="tagline" data-ar="خدمة النقل السريع والآمن" data-fr="Service de transport rapide et sécurisé">
+      خدمة النقل السريع والآمن
+    </p>
+    <p class="city">تمبدغة - TIMBEDRA</p>
+  </header>
+
+  <main>
+    <section class="booking-card" aria-labelledby="bookingTitle">
+      <h2 id="bookingTitle" data-ar="طلب سيارة" data-fr="Commander un taxi">طلب سيارة</h2>
+      <span class="taxi-label" data-ar="سيارة أجرة" data-fr="Taxi">سيارة أجرة / Taxi</span>
+
+      <form id="taxiForm">
+        <label class="field" for="name">
+          <span data-ar="الاسم" data-fr="Nom">الاسم / Nom</span>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+        </label>
+
+        <label class="field" for="phone">
+          <span data-ar="رقم الهاتف" data-fr="Téléphone">رقم الهاتف / Téléphone</span>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+        </label>
+
+        <label class="field" for="destination">
+          <span data-ar="اختر الوجهة" data-fr="Choisir la destination">اختر الوجهة / Destination</span>
+          <select id="destination" name="destination" required>
+            <option value="" data-ar="اختر الوجهة" data-fr="Choisir la destination">اختر الوجهة / Destination</option>
+            <option value="السوق المركزي" data-ar="السوق المركزي" data-fr="Marché central" data-price="100">السوق المركزي / Marché central</option>
+            <option value="المستشفى" data-ar="المستشفى" data-fr="Hôpital" data-price="150">المستشفى / Hôpital</option>
+            <option value="مكتب الضمان" data-ar="مكتب الضمان" data-fr="Agence de poste" data-price="200">مكتب الضمان / Bureau postal</option>
+            <option value="خارج المدينة" data-ar="خارج المدينة" data-fr="Périphérie" data-price="300">خارج المدينة / Périphérie</option>
+          </select>
+        </label>
+
+        <div class="price-row" id="priceRow">
+          <span data-ar="السعر" data-fr="Prix">السعر:</span>
+          <strong id="price" data-ar="يحدد عند اختيار الوجهة" data-fr="Le prix sera affiché après choix">
+            يحدد عند اختيار الوجهة
+          </strong>
+        </div>
+
+        <button class="submit-button" type="submit" data-ar="اطلب سيارة الآن" data-fr="Commander maintenant">
+          اطلب سيارة الآن
+        </button>
+      </form>
+
+      <p class="message" id="message" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>BON TAXI © 2026 - TIMBEDRA</footer>
+  <script src="csript.js"></script>
 </body>
-</html
+</html>
