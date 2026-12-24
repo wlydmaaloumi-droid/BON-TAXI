@@ -3,7 +3,6 @@ const form = document.getElementById("taxiForm");
 const destination = document.getElementById("destination");
 const price = document.getElementById("price");
 const priceRow = document.getElementById("priceRow");
-const message = document.getElementById("message");
 const languageButton = document.getElementById("languageButton");
 
 let language = "ar";
@@ -13,13 +12,11 @@ const translations = {
     pageTitle: "BON TAXI - تمبدغة",
     pricePending: "يحدد عند اختيار الوجهة",
     priceLabel: "أوقية",
-    success: "تم تسجيل طلبك بنجاح. سنتواصل معك قريباً.",
   },
   fr: {
     pageTitle: "BON TAXI - Timbédra",
     pricePending: "Le prix sera affiché après choix",
     priceLabel: "UM",
-    success: "Votre demande a été enregistrée. Nous vous contacterons bientôt.",
   },
 };
 
@@ -50,10 +47,7 @@ function updatePrice() {
   priceRow.classList.add("has-price");
 }
 
-destination.addEventListener("change", () => {
-  message.textContent = "";
-  updatePrice();
-});
+destination.addEventListener("change", updatePrice);
 
 languageButton.addEventListener("click", () => {
   setLanguage(language === "ar" ? "fr" : "ar");
@@ -67,7 +61,17 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  message.textContent = translations[language].success;
-  form.reset();
-  updatePrice();
+  const selected = destination.options[destination.selectedIndex];
+  const isArabic = language === "ar";
+  const requestMessage = [
+    isArabic ? "طلب سيارة جديدة - BON TAXI" : "Nouvelle demande de taxi - BON TAXI",
+    `${isArabic ? "الاسم" : "Nom"}: ${form.elements.name.value.trim()}`,
+    `${isArabic ? "رقم الهاتف" : "Téléphone"}: ${form.elements.phone.value.trim()}`,
+    `${isArabic ? "نوع السيارة" : "Type de véhicule"}: ${isArabic ? "سيارة أجرة" : "Taxi"}`,
+    `${isArabic ? "الوجهة" : "Destination"}: ${selected.dataset[language]}`,
+    `${isArabic ? "السعر" : "Prix"}: ${price.textContent.trim()}`,
+  ].join("\n");
+  const whatsappUrl = `https://wa.me/22246514541?text=${encodeURIComponent(requestMessage)}`;
+
+  window.open(whatsappUrl, "_blank", "noopener,noreferrer");
 });
