@@ -10,13 +10,15 @@ let language = "ar";
 const translations = {
   ar: {
     pageTitle: "BON TAXI - تمبدغة",
-    pricePending: "يحدد عند اختيار الوجهة",
-    priceLabel: "أوقية",
+    pricePending: "اختر الوجهة لعرض السعر",
+    priceToConfirm: "يحدد السعر من طرف الشركة",
+    priceLabel: "أوقية قديمة",
   },
   fr: {
     pageTitle: "BON TAXI - Timbédra",
-    pricePending: "Le prix sera affiché après choix",
-    priceLabel: "UM",
+    pricePending: "Choisissez une destination pour afficher le tarif",
+    priceToConfirm: "Tarif à confirmer par la société",
+    priceLabel: "anciennes ouguiyas",
   },
 };
 
@@ -37,14 +39,18 @@ function updatePrice() {
   const selected = destination.options[destination.selectedIndex];
   const amount = selected?.dataset.price;
 
-  if (!amount) {
-    price.textContent = translations[language].pricePending;
-    priceRow.classList.remove("has-price");
+  if (amount) {
+    price.textContent = `${amount} ${translations[language].priceLabel}`;
+    priceRow.classList.add("has-price");
     return;
   }
 
-  price.textContent = `${amount} ${translations[language].priceLabel}`;
-  priceRow.classList.add("has-price");
+  priceRow.classList.remove("has-price");
+  if (selected?.value === "other") {
+    price.textContent = translations[language].priceToConfirm;
+  } else {
+    price.textContent = translations[language].pricePending;
+  }
 }
 
 destination.addEventListener("change", updatePrice);
