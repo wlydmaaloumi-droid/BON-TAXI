@@ -1,0 +1,12 @@
+رسالة
+I want to develop my existing BON TAXI application into a fully installable mobile app for Android and iPhone.
+Please work on my existing GitHub repository without deleting or breaking current features.
+Main requirements:
+Make the application a Progressive Web App (PWA) that can be installed.
+Add GPS location detection using Google Maps.
+Allow customers to share their current location when booking a taxi.
+Keep Arabic and French languages.
+Keep WhatsApp booking integration.
+Preserve the existing fare system for Tembédra.
+Make the application responsive and easy to use on mobile phones.
+First inspect the entire existing project, then implement improvements step by step.
