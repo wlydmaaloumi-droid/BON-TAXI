@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "BON TAXI - تمبدغة",
+  "short_name": "BON TAXI",
+  "description": "خدمة النقل داخل تمبدغة، موريتانيا.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ffc400",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

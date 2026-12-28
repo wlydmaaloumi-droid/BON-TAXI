@@ -2,86 +2,103 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffc400">HTML
-<link rel="manifest" href="./manifest.json">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="apple-touch-icon" href="./icon-192.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffc400">
+  <meta name="description" content="BON TAXI - خدمة النقل داخل تمبدغة، موريتانيا.">
   <title>BON TAXI - تمبدغة</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E🚕%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
-HTML
-<script src="script.js"></script>
-HTML
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .catch(error => console.error("SW error:", error));
-  });
-}
-</script><body>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+</head>
+<body>
   <header class="hero">
-    <button class="language-button" id="languageButton" type="button" aria-label="Changer de langue">
-      Français / العربية
-    </button>
-
+    <button id="languageButton" class="language-button" type="button">Français</button>
     <div class="brand">
-      <span class="brand-icon" aria-hidden="true">🚕</span>
-      <h1>BON TAXI</h1>
+      <div class="brand-icon" aria-hidden="true">BT</div>
+      <div><h1>BON TAXI</h1><p class="city">تمبدغة - TIMBEDRA</p></div>
     </div>
-    <p class="tagline" data-ar="خدمة النقل السريع والآمن" data-fr="Service de transport rapide et sécurisé">
-      خدمة النقل السريع والآمن
-    </p>
-    <p class="city">تمبدغة - TIMBEDRA</p>
+    <p class="tagline" data-ar="خدمة نقل موثوقة داخل تمبدغة" data-fr="Votre transport de confiance à Timbédra">خدمة نقل موثوقة داخل تمبدغة</p>
   </header>
 
   <main>
-    <section class="booking-card" aria-labelledby="bookingTitle">
-      <h2 id="bookingTitle" data-ar="طلب سيارة" data-fr="Commander un taxi">طلب سيارة</h2>
-      <span class="taxi-label" data-ar="سيارة أجرة" data-fr="Taxi">سيارة أجرة / Taxi</span>
+    <section class="booking-card">
+      <h2 data-ar="طلب سيارة" data-fr="Commander un taxi">طلب سيارة</h2>
+      <p class="subheading" data-ar="سيارة أجرة أو سيارة خاصة" data-fr="Taxi ou voiture particulière">سيارة أجرة أو سيارة خاصة</p>
+
+      <div class="notice">
+        <strong data-ar="كيف تعمل الخدمة؟" data-fr="Comment fonctionne le service ?">كيف تعمل الخدمة؟</strong>
+        <p data-ar="تستقبل الشركة طلبك، ثم تتواصل مع سائق متاح. لن يتم تأكيد الرحلة إلا بعد موافقة السائق وإرسال معلوماته إليك." data-fr="La société reçoit votre demande puis contacte un chauffeur disponible. La course est confirmée uniquement après son accord et l'envoi de ses informations.">تستقبل الشركة طلبك، ثم تتواصل مع سائق متاح. لن يتم تأكيد الرحلة إلا بعد موافقة السائق وإرسال معلوماته إليك.</p>
+      </div>
 
       <form id="taxiForm">
-        <label class="field" for="name">
-          <span data-ar="الاسم" data-fr="Nom">الاسم / Nom</span>
-          <input id="name" name="name" type="text" autocomplete="name" required>
+        <label class="field">
+          <span data-ar="الاسم الكامل" data-fr="Nom complet">الاسم الكامل</span>
+          <input name="name" type="text" autocomplete="name" maxlength="70" required placeholder="اكتب اسمك">
         </label>
-
-        <label class="field" for="phone">
-          <span data-ar="رقم الهاتف" data-fr="Téléphone">رقم الهاتف / Téléphone</span>
-          <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+        <label class="field">
+          <span data-ar="رقم هاتفك" data-fr="Votre téléphone">رقم هاتفك</span>
+          <input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" required placeholder="مثال: 22xxxxxxx">
         </label>
-
-        <label class="field" for="destination">
-          <span data-ar="الوجهة والسعر" data-fr="Destination et tarif">الوجهة والسعر / Destination et tarif</span>
+        <label class="field">
+          <span data-ar="مكان الانطلاق" data-fr="Lieu de départ">مكان الانطلاق</span>
+          <input name="pickup" type="text" maxlength="120" required placeholder="الحي أو المكان الذي توجد فيه">
+        </label>
+        <label class="field">
+          <span data-ar="الوجهة" data-fr="Destination">الوجهة</span>
           <select id="destination" name="destination" required>
-            <option value="" data-ar="اختر الوجهة" data-fr="Choisir la destination">اختر الوجهة / Destination</option>
-            <option value="city-center" data-ar="وسط المدينة" data-fr="Centre-ville" data-price="500">وسط المدينة / Centre-ville</option>
-            <option value="market" data-ar="السوق" data-fr="Marché" data-price="500">السوق / Marché</option>
-            <option value="hospital" data-ar="المستشفى" data-fr="Hôpital" data-price="700">المستشفى / Hôpital</option>
-            <option value="airport" data-ar="المطار" data-fr="Aéroport" data-price="1500">المطار / Aéroport</option>
-            <option value="other" data-ar="وجهة أخرى" data-fr="Autre destination">وجهة أخرى / Autre destination</option>
+            <option value="" data-ar="اختر الوجهة" data-fr="Choisir la destination">اختر الوجهة</option>
+            <option value="وسط المدينة" data-fr="Centre-ville">وسط المدينة</option>
+            <option value="السوق" data-fr="Marché">السوق</option>
+            <option value="المستشفى" data-fr="Hôpital">المستشفى</option>
+            <option value="المطار" data-fr="Aéroport">المطار</option>
+            <option value="وجهة أخرى" data-fr="Autre destination">وجهة أخرى</option>
           </select>
         </label>
+        <label class="field" id="otherDestinationField" hidden>
+          <span data-ar="اكتب الوجهة الأخرى" data-fr="Précisez la destination">اكتب الوجهة الأخرى</span>
+          <input id="otherDestination" name="otherDestination" type="text" maxlength="120">
+        </label>
 
-        <div class="price-row" id="priceRow">
-          <span data-ar="السعر" data-fr="Prix">السعر:</span>
-          <strong id="price" data-ar="يحدد عند اختيار الوجهة" data-fr="Le prix sera affiché après choix">
-            يحدد عند اختيار الوجهة
-          </strong>
+        <div class="price-row">
+          <span data-ar="السعر" data-fr="Tarif">السعر</span>
+          <strong id="priceText" data-ar="تؤكده الشركة قبل الرحلة" data-fr="Confirmé par la société avant la course">تؤكده الشركة قبل الرحلة</strong>
         </div>
+        <p class="small-note" data-ar="لن يتم تحصيل أي مبلغ عبر هذا التطبيق. اتفق مع الشركة على السعر قبل تأكيد الرحلة." data-fr="Aucun paiement n'est effectué dans cette application. Confirmez le tarif avec la société avant la course.">لن يتم تحصيل أي مبلغ عبر هذا التطبيق. اتفق مع الشركة على السعر قبل تأكيد الرحلة.</p>
 
-        <button class="submit-button" type="submit" data-ar="اطلب سيارة الآن" data-fr="Commander maintenant">
-          اطلب سيارة الآن
-        </button>
+        <button class="location-button" id="locationButton" type="button" data-ar="إضافة موقعي الحالي (اختياري)" data-fr="Ajouter ma position (facultatif)">إضافة موقعي الحالي (اختياري)</button>
+        <p id="locationStatus" class="status" aria-live="polite"></p>
+
+        <label class="consent">
+          <input type="checkbox" id="consent" required>
+          <span data-ar="أوافق على إرسال بيانات الطلب إلى شركة BON TAXI للتنسيق بشأن الرحلة." data-fr="J'accepte l'envoi des informations de ma demande à BON TAXI pour organiser la course.">أوافق على إرسال بيانات الطلب إلى شركة BON TAXI للتنسيق بشأن الرحلة.</span>
+        </label>
+        <button class="submit-button" type="submit" data-ar="إرسال الطلب إلى الشركة عبر واتساب" data-fr="Envoyer la demande à la société via WhatsApp">إرسال الطلب إلى الشركة عبر واتساب</button>
       </form>
 
-      <p class="message" id="message" role="status" aria-live="polite"></p>
+      <div class="trust-panel">
+        <h3 data-ar="التزام BON TAXI" data-fr="Nos engagements">التزام BON TAXI</h3>
+        <ul>
+          <li data-ar="السعر يُؤكد قبل انطلاق الرحلة." data-fr="Le tarif est confirmé avant le départ.">السعر يُؤكد قبل انطلاق الرحلة.</li>
+          <li data-ar="لا نرسل بيانات السائق إلا بعد موافقته." data-fr="Les informations du chauffeur sont envoyées après son accord.">لا نرسل بيانات السائق إلا بعد موافقته.</li>
+          <li data-ar="تحقق من رقم السيارة قبل الركوب." data-fr="Vérifiez la plaque du véhicule avant de monter.">تحقق من رقم السيارة قبل الركوب.</li>
+        </ul>
+      </div>
+      <p id="message" class="message" aria-live="polite"></p>
     </section>
   </main>
 
-  <footer>BON TAXI © 2026 - TIMBEDRA</footer>
-  <script src="csript.js"></script>
+  <footer>
+    <p data-ar="BON TAXI © 2026 - تمبدغة، موريتانيا" data-fr="BON TAXI © 2026 - Timbédra, Mauritanie">BON TAXI © 2026 - تمبدغة، موريتانيا</p>
+    <p><span data-ar="للتواصل مع الشركة:" data-fr="Contacter la société :">للتواصل مع الشركة:</span> <a href="https://wa.me/22246514541" target="_blank" rel="noopener">+222 46 51 45 41</a></p>
+  </footer>
+
+  <script src="./script.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>
